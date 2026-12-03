@@ -12,6 +12,7 @@
             --brand-gold: #D4AF37; 
             --brand-gold-light: #F9F4E5;
             --brand-silver: #cbd5e1; 
+            --brand-silver-dark: #64748b;
             --surface: #ffffff; 
             --bg-page: #F3F4F6; 
             --text-main: #1F2937; 
@@ -23,11 +24,58 @@
         
         /* Interactive Nav */
         .app-nav { background: var(--surface); border-bottom: 2px solid var(--border); display: flex; justify-content: center; padding: 0 15px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
-        .nav-btn { background: none; border: none; color: var(--text-muted); padding: 18px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; position: relative; }
+        .nav-btn { background: none; border: none; color: var(--text-muted); padding: 18px 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; position: relative; font-family: inherit; }
         .nav-btn:hover { color: var(--brand-blue); }
         .nav-btn.active { color: var(--brand-navy); }
         .nav-btn::after { content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); width: 0; height: 3px; background: var(--brand-gold); transition: width 0.3s ease; border-radius: 3px 3px 0 0; }
         .nav-btn.active::after { width: 100%; }
+
+        /* Sticky Progress Bar */
+        .progress-sticky {
+            position: sticky;
+            top: 63px;
+            z-index: 990;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+            padding: 10px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: none;
+        }
+        .progress-inner {
+            max-width: 950px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .progress-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--brand-navy);
+            white-space: nowrap;
+        }
+        .progress-track {
+            flex: 1;
+            height: 10px;
+            background: #E5E7EB;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--brand-blue), var(--brand-gold));
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .progress-pct {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand-blue);
+            min-width: 42px;
+            text-align: right;
+        }
 
         /* Songket Gradient Header */
         .header-banner { 
@@ -61,6 +109,7 @@
         @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes zoomIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
 
         .consent-card { border-top: 5px solid #10B981; background: linear-gradient(145deg, #F0FDF4, #ffffff); }
         .consent-link { display: inline-flex; align-items: center; background: var(--brand-navy); color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: 500; margin-bottom: 20px; transition: all 0.3s; box-shadow: 0 4px 10px rgba(11,36,71,0.2); }
@@ -78,7 +127,7 @@
         
         .form-group { margin-bottom: 20px; }
         label { font-weight: 600; display: block; margin-bottom: 8px; color: var(--brand-navy); font-size: 0.95rem; }
-        input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 14px; border: 2px solid var(--border); border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 0.95rem; transition: all 0.3s; background: #F9FAFB; }
+        input[type="text"], input[type="number"], input[type="password"], select, textarea { width: 100%; padding: 14px; border: 2px solid var(--border); border-radius: 8px; box-sizing: border-box; font-family: inherit; font-size: 0.95rem; transition: all 0.3s; background: #F9FAFB; }
         input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brand-gold); background: var(--surface); box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1); }
         
         /* Interactive Likert Scale */
@@ -93,10 +142,12 @@
         .likert-option input[type="radio"]:checked + .likert-tile .likert-num { color: var(--brand-gold); }
         .likert-text { font-size: 0.7rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; margin-top: 5px; transition: color 0.3s; }
         
+        /* Feedback Box Variants */
         .feedback-box { display: none; background: var(--brand-gold-light); padding: 20px; border-left: 5px solid var(--brand-gold); border-radius: 0 8px 8px 0; margin-top: 20px; animation: fadeInDown 0.4s ease; }
+        .feedback-box.score-4 { background: #EFF6FF; border-left-color: #2563EB; }
         
         /* Primary Button */
-        .submit-btn { background: linear-gradient(135deg, var(--brand-navy), var(--brand-blue)); color: var(--brand-gold); border: none; padding: 18px; font-size: 1.15rem; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 20px rgba(11,36,71,0.25); position: relative; overflow: hidden; }
+        .submit-btn { background: linear-gradient(135deg, var(--brand-navy), var(--brand-blue)); color: var(--brand-gold); border: none; padding: 18px; font-size: 1.15rem; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 8px 20px rgba(11,36,71,0.25); position: relative; overflow: hidden; font-family: inherit; }
         .submit-btn::after { content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(to right, transparent, rgba(255,255,255,0.1), transparent); transform: skewX(-20deg); transition: 0.5s; }
         .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(11,36,71,0.35); }
         .submit-btn:hover::after { left: 120%; }
@@ -131,6 +182,17 @@
     <button class="nav-btn" onclick="switchTab('admin')">Papan Pemuka Analitik</button>
 </nav>
 
+<!-- Progress Bar Barisan Penilaian -->
+<div class="progress-sticky" id="progressBarBox">
+    <div class="progress-inner">
+        <span class="progress-label" id="progressText">0 / 9 Parameter Dinilai</span>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-pct" id="progressPct">0%</span>
+    </div>
+</div>
+
 <div class="header-banner">
     <img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Coat_of_arms_of_Malaysia.svg" alt="Jata Negara" class="jata-negara">
     <h1>MOVE-Rx PHG</h1>
@@ -141,7 +203,6 @@
 <div class="container">
     <div id="formView">
         <form id="delphiForm">
-            <!-- Animation delay variables to create a cascading load effect -->
             <div class="card consent-card" style="animation-delay: 0.1s;">
                 <div class="card-title" style="color: #047857;">Borang Keizinan Makluman (Informed Consent)</div>
                 <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">Kajian ini telah mendapat kelulusan Jawatankuasa Etika dan Penyelidikan Perubatan (MREC), Kementerian Kesihatan Malaysia. Penyertaan anda adalah secara sukarela. Sila rujuk Lembaran Maklumat Peserta (PIS) untuk maklumat lanjut.</p>
@@ -192,6 +253,7 @@
                         <option value="">-- Sila Pilih Jawatan --</option>
                         <option value="KJF">Ketua Jabatan Farmasi (KJF)</option>
                         <option value="PFK">Pegawai Farmasi Kesihatan (PFK)</option>
+                        <option value="Ketua Cawangan">Ketua Cawangan (BPF JKNP)</option>
                     </select>
                 </div>
                 <div class="form-group">
@@ -201,6 +263,15 @@
             </div>
             
             <div id="parametersContainer"></div>
+
+            <!-- Ulasan Keseluruhan (Pilihan) -->
+            <div class="card" style="animation-delay: 0.75s; border-top-color: var(--brand-gold);">
+                <div class="card-title">Bahagian C: Ulasan & Cadangan Keseluruhan Sistem (Pilihan)</div>
+                <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 16px;">Sekiranya tuan/puan mempunyai komen menyeluruh mengenai aliran kerja laman web MOVE-Rx PHG, kebolehgunaan sistem, atau cadangan penambahbaikan dasar secara umum, sila nyatakan di bawah.</p>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <textarea id="overallFeedback" rows="4" placeholder="Taipkan ulasan keseluruhan anda di sini (pilihan)..."></textarea>
+                </div>
+            </div>
             
             <button type="submit" class="submit-btn" style="animation: slideUpFade 0.6s ease forwards; animation-delay: 0.8s; opacity: 0;">Sahkan & Hantar Penilaian</button>
         </form>
@@ -295,14 +366,13 @@
     const labels = ["Sangat Tidak Bersetuju", "Tidak Bersetuju", "Neutral", "Bersetuju", "Sangat Bersetuju"];
     const container = document.getElementById('parametersContainer');
     
-    // Add staggered delay to dynamically generated cards
     let delay = 0.3;
 
     paramData.forEach(p => {
         let likert = '';
         for(let i=1; i<=5; i++) {
             likert += `<label class="likert-option">
-                <input type="radio" name="${p.id}_score" value="${i}" required>
+                <input type="radio" name="${p.id}_score" value="${i}" required class="delphi-radio">
                 <div class="likert-tile"><span class="likert-num">${i}</span><span class="likert-text">${labels[i-1]}</span></div>
             </label>`;
         }
@@ -313,20 +383,58 @@
                 <label>Nilaikan tahap persetujuan anda terhadap wajaran penskoran di atas:</label>
                 <div class="likert-wrapper">${likert}</div>
                 <div id="${p.id}_feedback_box" class="feedback-box">
-                    <label style="color:var(--brand-navy);">Sila berikan justifikasi atau cadangan pindaan (Wajib kerana skor ≤ 3):</label>
+                    <label id="${p.id}_feedback_label" style="color:var(--brand-navy);">Sila berikan justifikasi atau cadangan pindaan:</label>
                     <textarea id="${p.id}_feedback" name="${p.id}_feedback" rows="3" placeholder="Taipkan ulasan atau idea pakar anda di sini..."></textarea>
                 </div>
             </div>`;
         delay += 0.05;
     });
 
+    function updateProgress() {
+        const answered = document.querySelectorAll('.delphi-radio:checked').length;
+        const total = paramData.length;
+        const pct = Math.round((answered / total) * 100);
+        const box = document.getElementById('progressBarBox');
+
+        if (answered > 0) {
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+
+        document.getElementById('progressText').innerText = `${answered} / ${total} Parameter Dinilai`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+        document.getElementById('progressPct').innerText = `${pct}%`;
+    }
+
     document.getElementById('delphiForm').addEventListener('change', function(e) {
         if(e.target.type === 'radio') {
+            const val = parseInt(e.target.value);
             const pid = e.target.name.split('_')[0];
             const box = document.getElementById(`${pid}_feedback_box`);
+            const lbl = document.getElementById(`${pid}_feedback_label`);
             const input = document.getElementById(`${pid}_feedback`);
-            if (e.target.value <= 3) { box.style.display = 'block'; input.required = true; } 
-            else { box.style.display = 'none'; input.required = false; input.value = ''; }
+
+            if (val <= 3) {
+                box.style.display = 'block';
+                box.classList.remove('score-4');
+                lbl.innerText = 'Sila berikan justifikasi atau cadangan pindaan (Wajib kerana skor ≤ 3):';
+                input.placeholder = 'Nyatakan sebab ketidaksetujuan atau cadangan pindaan kriteria/skor...';
+                input.required = true;
+            } else if (val === 4) {
+                box.style.display = 'block';
+                box.classList.add('score-4');
+                lbl.innerText = 'Sila nyatakan penambahbaikan kecil yang diperlukan untuk mencapai skor 5 (Wajib kerana skor = 4):';
+                input.placeholder = 'Nyatakan sebab kriteria ini belum mencapai tahap Sangat Bersetuju (5) atau penambahbaikan kecil yang dicadangkan...';
+                input.required = true;
+            } else {
+                box.style.display = 'none';
+                box.classList.remove('score-4');
+                input.required = false;
+                input.value = '';
+            }
+
+            updateProgress();
         }
     });
 
@@ -337,7 +445,14 @@
         btn.style.background = 'var(--brand-silver-dark)';
         btn.style.color = '#ffffff';
         
-        let submission = { ptj: document.getElementById('ptj').value, desig: document.getElementById('designation').value, exp: document.getElementById('experience').value, scores: {}, feedback: {} };
+        let submission = { 
+            ptj: document.getElementById('ptj').value, 
+            desig: document.getElementById('designation').value, 
+            exp: document.getElementById('experience').value, 
+            scores: {}, 
+            feedback: {},
+            overallFeedback: document.getElementById('overallFeedback').value.trim()
+        };
         
         paramData.forEach(p => {
             const selectedScore = document.querySelector(`input[name="${p.id}_score"]:checked`);
@@ -354,7 +469,11 @@
         .then(data => {
             alert('Berjaya! Penilaian anda telah direkodkan ke dalam pangkalan data rasmi MOVE-Rx PHG.');
             this.reset();
-            document.querySelectorAll('.feedback-box').forEach(b => b.style.display = 'none');
+            updateProgress();
+            document.querySelectorAll('.feedback-box').forEach(b => {
+                b.style.display = 'none';
+                b.classList.remove('score-4');
+            });
             btn.innerText = 'Sahkan & Hantar Penilaian';
             btn.style.background = 'linear-gradient(135deg, var(--brand-navy), var(--brand-blue))';
             btn.style.color = 'var(--brand-gold)';
@@ -374,6 +493,12 @@
         document.querySelector(`.nav-btn[onclick="switchTab('${tab}')"]`).classList.add('active');
         document.getElementById('formView').style.display = tab === 'form' ? 'block' : 'none';
         document.getElementById('adminView').style.display = tab === 'admin' ? 'block' : 'none';
+        
+        if (tab === 'admin') {
+            document.getElementById('progressBarBox').style.display = 'none';
+        } else {
+            updateProgress();
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -402,14 +527,14 @@
             }
             paramData.forEach(p => {
                 let scores = db.map(row => parseFloat(row.scores[p.id])).filter(val => !isNaN(val)).sort((a,b) => a-b);
-                let feedback = db.filter(row => row.feedback[p.id] && row.feedback[p.id].toString().trim() !== "").map(row => `<strong style="color:var(--brand-navy);">${row.ptj} (${row.desig}, ${row.exp} thn):</strong> ${row.feedback[p.id]}`);
+                let feedback = db.filter(row => row.feedback[p.id] && row.feedback[p.id].toString().trim() !== "").map(row => `<strong style="color:var(--brand-navy);">${row.ptj} (${row.desig}, ${row.exp} thn) [Skor ${row.scores[p.id]}]:</strong> ${row.feedback[p.id]}`);
                 
                 const median = calculateMedian(scores);
                 const q1 = calculatePercentile(scores, 0.25);
                 const q3 = calculatePercentile(scores, 0.75);
                 const iqr = q3 - q1;
 
-                let fbHtml = feedback.length > 0 ? `<div class="feedback-list"><strong style="color:var(--brand-navy); border-bottom:1px solid var(--border); padding-bottom:5px; display:inline-block; margin-bottom:10px;">Justifikasi Kualitatif:</strong><br> ` + feedback.join('<br><br>') + `</div>` : '';
+                let fbHtml = feedback.length > 0 ? `<div class="feedback-list"><strong style="color:var(--brand-navy); border-bottom:1px solid var(--border); padding-bottom:5px; display:inline-block; margin-bottom:10px;">Justifikasi & Cadangan Kualitatif:</strong><br> ` + feedback.join('<br><br>') + `</div>` : '';
 
                 html += `
                 <div class="stat-card" style="animation: slideUpFade 0.5s ease forwards;">
